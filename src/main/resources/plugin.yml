@@ -1,0 +1,37 @@
+name: Logowanie
+version: '${project.version}'
+main: pl.logowanie.LogowaniePlugin
+api-version: '1.21.4'
+load: POSTWORLD
+depend: [packetevents]
+commands:
+  register:
+    description: Rejestracja konta
+    usage: /register <haslo> <powtorz_haslo>
+    aliases: [reg, zarejestruj]
+  login:
+    description: Logowanie
+    usage: /login <haslo>
+    aliases: [l, zaloguj]
+  premium:
+    description: Włącza weryfikację konta premium
+    usage: /premium [potwierdz]
+  cracked:
+    description: Wyłącza weryfikację konta premium
+    usage: /cracked
+    aliases: [niepremium]
+  zmienhaslo:
+    description: Zmiana hasła gracza
+    usage: /zmienhaslo <nick> <nowe_haslo>
+    aliases: [changepw]
+    permission: logowanie.admin
+    permission-message: Brak uprawnień.
+  logowanie:
+    description: Administracja pluginem
+    usage: /logowanie <reload | cracked nick>
+    permission: logowanie.admin
+    permission-message: Brak uprawnień.
+permissions:
+  logowanie.admin:
+    description: Komendy administracyjne pluginu Logowanie
+    default: op
